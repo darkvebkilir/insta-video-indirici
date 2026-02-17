@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Video İndirici | Hızlı & Ücretsiz</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --accent-primary: #ffffff;
+            --accent-secondary: #3b82f6; /* Mavi tonu */
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-muted: #888888;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            /* Izgara deseni */
+            background-image: 
+                linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: #ffffff;
+            font-family: 'Inter', -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Arka plan ışık efektleri */
+        body::before {
+            content: "";
+            position: absolute;
+            top: -10%; left: -10%; width: 50%; height: 50%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+            z-index: -1;
+        }
+        body::after {
+            content: "";
+            position: absolute;
+            bottom: -10%; right: -10%; width: 50%; height: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 600px;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Başlık üstü çizgi */
+        .top-line {
+            width: 60px; height: 3px;
+            background: var(--accent-secondary);
+            margin: 0 auto 24px;
+            border-radius: 4px;
+            box-shadow: 0 0 20px var(--accent-secondary);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin: 0;
+            letter-spacing: -1.5px;
+            background: linear-gradient(180deg, #fff 0%, #aaa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin-top: 12px;
+            margin-bottom: 40px;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        /* Input alanı tasarımı */
+        .input-wrapper {
+            position: relative;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 8px;
+            display: flex;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.03);
+            transform: translateY(-2px);
+        }
+
+        input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 16px 20px;
+            font-size: 1.05rem;
+            outline: none;
+        }
+        
+        input::placeholder { color: #555; }
+
+        button#fetch-btn {
+            background-color: var(--accent-primary);
+            color: #000;
+            border: none;
+            padding: 0 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button#fetch-btn:hover { background-color: #e0e0e0; transform: scale(1.02); }
+        button#fetch-btn:active { transform: scale(0.96); }
+
+        /* Sonuç alanı */
+        #result { margin-top: 30px; min-height: 80px; }
+
+        .download-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: slideUp 0.5s ease-out;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .file-info { text-align: left; }
+        .file-title { font-weight: 700; font-size: 1.1rem; color: #fff; margin-bottom: 4px; }
+        .file-meta { font-size: 0.85rem; color: var(--text-muted); }
+
+        .dl-link {
+            background: var(--accent-secondary);
+            color: white;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .dl-link:hover {
+            background-color: #2563eb;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .footer-info {
+            position: absolute;
+            bottom: -70px; left: 0; right: 0;
+            font-size: 0.75rem; color: #444;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .error-msg { color: #ff4b4b; background: rgba(255, 75, 75, 0.1); padding: 10px; border-radius: 8px; border: 1px solid rgba(255, 75, 75, 0.2); display: inline-block; }
+        .status-msg { color: #888; font-size: 0.95rem; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
+
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="top-line"></div>
+        <h1>INSTAGRAM VİDEO İNDİR</h1>
+        <p class="subtitle">Instagram video, reels veya gönderi linkini yapıştır.</p>
+
+        <div class="input-wrapper">
+            <input type="text" id="videoUrl" placeholder="https://www.instagram.com/..." autocomplete="off">
+            <button id="fetch-btn" onclick="processVideo()">İNDİR</button>
+        </div>
+
+        <div id="result">
+            </div>
+
+        <div class="footer-info">REKLAMSIZ • ÜCRETSİZ • HIZLI</div>
+    </div>
+
+    <script>
+        async function processVideo() {
+            const urlInput = document.getElementById('videoUrl');
+            const resultDiv = document.getElementById('result');
+            const btn = document.getElementById('fetch-btn');
+
+            const url = urlInput.value.trim();
+
+            if (!url) {
+                // Link boşsa kutuyu salla
+                urlInput.style.borderColor = '#ff4b4b';
+                setTimeout(() => urlInput.style.borderColor = 'transparent', 2000);
+                return;
+            }
+
+            // Arayüzü "Yükleniyor" moduna al
+            resultDiv.innerHTML = '<p class="status-msg">Video aranıyor, biraz bekle...</p>';
+            btn.disabled = true;
+            btn.style.opacity = "0.7";
+            btn.innerText = "...";
+
+            try {
+                // Backend'e istek atıyoruz
+                const response = await fetch('http://localhost:3000/api/getVideo', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: url })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Video bulunduysa kartı göster
+                    resultDiv.innerHTML = `
+                        <div class="download-card">
+                            <div class="file-info">
+                                <div class="file-title">Video Hazır!</div>
+                                <div class="file-meta">Yüksek Kalite MP4 • Güvenli İndirme</div>
+                            </div>
+                            <a href="${data.downloadUrl}" target="_blank" class="dl-link">Cihaza Kaydet</a>
+                        </div>
+                    `;
+                    urlInput.value = ""; // İşlem bitince kutuyu temizle
+                } else {
+                    // Backend'den hata döndüyse
+                    resultDiv.innerHTML = `<div class="error-msg">Hata: ${data.error}</div>`;
+                }
+            } catch (err) {
+                // Sunucu kapalıysa veya ağ hatası varsa
+                console.error(err);
+                resultDiv.innerHTML = `<div class="error-msg">Sunucuya bağlanılamadı. Terminali kontrol et!</div>`;
+            } finally {
+                // Butonu eski haline getir
+                btn.disabled = false;
+                btn.style.opacity = "1";
+                btn.innerText = "İNDİR";
+            }
+        }
+    </script>
+</body>
+</html>
